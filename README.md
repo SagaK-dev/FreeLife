@@ -6,7 +6,7 @@ FreeLife is a multi-purpose survival server utility plugin. This package is a **
 
 Only the compiled JAR was supplied, and no original FreeLife Java source repository was available in the connected GitHub account. To avoid silently removing or changing server features, this port keeps every original runtime class byte-for-byte and replaces only the Bukkit plugin descriptor with a Spigot 1.21.1 descriptor.
 
-This Git checkout contains the released JAR, validation/provenance reports, and build recipes. The original runtime Java sources are not present. The compatibility builder source, original input JAR and replacement descriptor are also **not included in this checkout**, so it cannot regenerate the release as-is.
+This Git checkout contains the released JAR, validation/provenance reports, and build recipes. The original runtime Java sources are not present. The matching compatibility builder source and replacement descriptor have been restored from the version 0.1.30 compatibility archive. The original input JAR is not included pending confirmation that it may be redistributed; the checkout cannot regenerate the release without it.
 
 The validation report records checks performed when the compatibility package was created. The published release can be checked independently against its recorded output SHA-256; original/output class equality cannot be independently repeated without the original JAR.
 
@@ -82,13 +82,11 @@ FreeLife can still load when one or more of these plugins are not installed, sub
 
 ## Building
 
-Before running either build recipe, obtain the original authorized compatibility package and restore these exact inputs:
+Before running either build recipe, obtain the original authorized compatibility package and restore this exact input:
 
 - `original/FreeLife-0.1.29-original.jar`
-- `tools/src/main/java/com/inclunav/tools/CompatibilityBuilder.java`
-- `src/main/resources/plugin.yml`
 
-The required original JAR hash is recorded in `VALIDATION.md`. Do not substitute the released JAR for the original source input.
+The original archive matches the recorded SHA-256 and all 13 runtime classes match the released JAR byte-for-byte. The restored descriptor is also byte-identical to the released JAR. See `SOURCE-PROVENANCE.md` for the recovered archive identity. The required original JAR hash is recorded in `VALIDATION.md`. Do not substitute the released JAR for the original source input.
 
 For the existing release, verify its SHA-256 against `VALIDATION.md` (for example, `sha256sum FreeLife-0.1.30-Spigot-1.21.1.jar`).
 
