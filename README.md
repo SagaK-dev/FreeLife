@@ -6,16 +6,9 @@ FreeLife is a multi-purpose survival server utility plugin. This package is a **
 
 Only the compiled JAR was supplied, and no original FreeLife Java source repository was available in the connected GitHub account. To avoid silently removing or changing server features, this port keeps every original runtime class byte-for-byte and replaces only the Bukkit plugin descriptor with a Spigot 1.21.1 descriptor.
 
-The source archive contains:
+This Git checkout contains the released JAR, validation/provenance reports, and build recipes. The original runtime Java sources are not present. The compatibility builder source, original input JAR and replacement descriptor are also **not included in this checkout**, so it cannot regenerate the release as-is.
 
-- the complete Java source for the compatibility builder;
-- the replacement `plugin.yml`;
-- a reproducible Gradle and shell build configuration;
-- the supplied original JAR used as the binary input;
-- `javap` API signatures and bytecode listings for every FreeLife class;
-- validation and SHA-256 reports.
-
-This is not represented as the lost original authoring source. It is a reproducible compatibility-source distribution that preserves the original implementation.
+The validation report records checks performed when the compatibility package was created. The published release can be checked independently against its recorded output SHA-256; original/output class equality cannot be independently repeated without the original JAR.
 
 ## Target environment
 
@@ -89,6 +82,17 @@ FreeLife can still load when one or more of these plugins are not installed, sub
 
 ## Building
 
+Before running either build recipe, obtain the original authorized compatibility package and restore these exact inputs:
+
+- `original/FreeLife-0.1.29-original.jar`
+- `tools/src/main/java/com/inclunav/tools/CompatibilityBuilder.java`
+- `src/main/resources/plugin.yml`
+
+The required original JAR hash is recorded in `VALIDATION.md`. Do not substitute the released JAR for the original source input.
+
+For the existing release, verify its SHA-256 against `VALIDATION.md` (for example, `sha256sum FreeLife-0.1.30-Spigot-1.21.1.jar`).
+
+
 ### Gradle
 
 ```bash
@@ -106,7 +110,7 @@ build/libs/FreeLife-0.1.30-Spigot-1.21.1.jar
 No Gradle installation is required for the included shell script:
 
 ```bash
-./build.sh
+sh build.sh
 ```
 
 The script compiles `CompatibilityBuilder.java` with Java 21 and generates the same JAR.
@@ -130,4 +134,4 @@ The script compiles `CompatibilityBuilder.java` with Java 21 and generates the s
 - deterministic compatibility-builder test;
 - original-versus-output class SHA-256 comparison.
 
-A real server startup test is still recommended before deploying to a production world.
+A real server startup test is still required before deploying to a production world.
