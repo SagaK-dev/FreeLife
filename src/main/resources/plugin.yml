@@ -1,0 +1,69 @@
+name: FreeLife
+version: 0.1.30
+main: com.inclunav.kamaboko.KamabokoPlus
+api-version: '1.21.1'
+author: FreeLife
+description: FreeLife survival server utilities ported for Spigot 1.21.1.
+softdepend:
+  - ServerAgree
+  - BdayoEdit
+  - TitleShop
+  - SlotPlus
+commands:
+  menu:
+    description: Opens the FreeLife main menu.
+  menucompass:
+    description: Gives the FreeLife menu compass.
+  freelife:
+    description: Opens the FreeLife main menu.
+  n:
+    description: Votes to skip the night.
+  sethome:
+    description: Sets your home location.
+  home:
+    description: Teleports to your home.
+  spawn:
+    description: Teleports to spawn or sets spawn with /spawn set.
+  back:
+    description: Returns to your previous location.
+  tpa:
+    description: Sends a teleport request.
+  tpaccept:
+    description: Accepts a teleport request.
+  tpdeny:
+    description: Denies a teleport request.
+  admin:
+    description: Opens the FreeLife administration menu.
+  adimin:
+    description: Alias for the FreeLife administration menu.
+  adminrod:
+    description: Gives the FreeLife administration barrier tool.
+  adminbarrier:
+    description: Gives the FreeLife administration barrier tool.
+  setplayerhome:
+    description: Sets another player's home to your location.
+  ktempban:
+    description: Temporarily bans a player.
+  kbackup:
+    description: Backs up or restores a region.
+  khistory:
+    description: Displays administration histories.
+  ec:
+    description: Opens your ender chest.
+  enderchest:
+    description: Alias for opening your ender chest.
+  kwarn:
+    description: Warns a player and increments their warning count.
+  kwarnings:
+    description: Displays a player's warning count.
+  kclearwarn:
+    description: Clears a player's warning count.
+  kadmininv:
+    description: Opens the administration inventory editor for a player.
+  resource:
+    description: Selects, saves, restores, lists, or deletes resource regions.
+    usage: /resource <pos1|pos2|set|back|list|delete|gui> [name]
+permissions:
+  freelife.admin:
+    description: Allows access to FreeLife administration features.
+    default: op
